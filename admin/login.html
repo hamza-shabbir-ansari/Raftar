@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+    <title>Raftar | Admin Portal Login</title>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- GSAP Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <!-- Unified Admin Stylesheet -->
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body class="admin-auth-page">
+
+    <div class="auth-wrapper">
+        <div class="auth-glow-spot-1"></div>
+        <div class="auth-glow-spot-2"></div>
+        
+        <div class="auth-card-container">
+            <div class="auth-card" id="auth-card">
+                
+                <!-- Logo -->
+                <div class="auth-logo">
+                    <img src="../assets/images/logo.png" alt="Raftar Logo">
+                </div>
+                
+                <!-- Form Tabs Toggle -->
+                <div class="auth-tabs">
+                    <button class="auth-tab-btn active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+                    <button class="auth-tab-btn" id="tab-signup" onclick="switchAuthTab('signup')">Register Admin</button>
+                </div>
+                
+                <!-- =========================================
+                     1. ADMIN LOGIN FORM
+                     ========================================= -->
+                <form id="form-admin-login" class="auth-form-view active-form">
+                    <h2 class="auth-title">Welcome Back, Admin</h2>
+                    <p class="auth-subtitle">Log in to manage schedules, fares, and bookings.</p>
+                    
+                    <div class="form-group" style="position: relative;">
+                        <label class="form-label">Admin Username / Email</label>
+                        <div class="auth-input-wrapper">
+                            <i class="ph ph-user"></i>
+                            <input type="text" class="form-control" id="login-user" required placeholder="e.g. admin or admin@raftar.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="position: relative;">
+                        <label class="form-label">Password</label>
+                        <div class="auth-input-wrapper">
+                            <i class="ph ph-lock"></i>
+                            <input type="password" class="form-control" id="login-pass" required placeholder="••••••••">
+                            <i class="ph ph-eye password-toggle-btn" id="toggle-login-pass"></i>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 15px; height: 46px;">
+                        Sign In <i class="ph ph-sign-in"></i>
+                    </button>
+                </form>
+                
+                <!-- =========================================
+                     2. ADMIN SIGNUP FORM
+                     ========================================= -->
+                <form id="form-admin-signup" class="auth-form-view">
+                    <h2 class="auth-title">Register New Admin Account</h2>
+                    <p class="auth-subtitle">Create authorized system credentials.</p>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <div class="auth-input-wrapper">
+                            <i class="ph ph-identification-card"></i>
+                            <input type="text" class="form-control" id="signup-name" required placeholder="e.g. Hamza Shabbir">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <div class="auth-input-wrapper">
+                            <i class="ph ph-user"></i>
+                            <input type="text" class="form-control" id="signup-username" required placeholder="e.g. admin2">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <div class="auth-input-wrapper">
+                            <i class="ph ph-envelope"></i>
+                            <input type="email" class="form-control" id="signup-email" required placeholder="e.g. admin2@raftar.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid" style="gap: 15px; margin-bottom: 0;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Choose Password</label>
+                            <div class="auth-input-wrapper">
+                                <i class="ph ph-lock"></i>
+                                <input type="password" class="form-control" id="signup-pass" required placeholder="••••••••">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Confirm Password</label>
+                            <div class="auth-input-wrapper">
+                                <i class="ph ph-lock"></i>
+                                <input type="password" class="form-control" id="signup-confirm" required placeholder="••••••••">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 25px; height: 46px;">
+                        Register Account <i class="ph ph-user-plus"></i>
+                    </button>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert/Confirm Modal Dialog Overlay -->
+    <div class="modal-overlay" id="custom-alert-modal">
+        <div class="modal-content" style="width: 90%; max-width: 400px; text-align: center; padding: 35px 25px; align-items: center;">
+            <div id="custom-alert-icon" style="margin-bottom: 15px;">
+                <i class="ph ph-info" style="color: var(--primary); font-size: 3.5rem;"></i>
+            </div>
+            <h3 id="custom-alert-title" class="modal-title" style="margin-bottom: 12px; font-size: 1.25rem;">Notification</h3>
+            <p id="custom-alert-message" style="color: var(--text-dark); font-size: 0.9rem; line-height: 1.6; margin-bottom: 25px;"></p>
+            <div id="custom-alert-actions" style="display: flex; gap: 12px; justify-content: center; width: 100%;">
+                <button class="btn-primary" id="custom-alert-btn-ok" style="min-width: 120px; justify-content: center; height: 40px;">OK</button>
+                <button class="btn-secondary" id="custom-alert-btn-cancel" style="min-width: 120px; justify-content: center; height: 40px; display: none;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Authentication Logic -->
+    <script src="assets/js/modal.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

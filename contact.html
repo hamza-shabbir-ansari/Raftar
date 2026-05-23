@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <title>Contact Us - Raftar Railway</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animation.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="Raftar Logo" class="logo-img">
+            </a>
+
+            <div class="nav-pill">
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="timetables.html" class="nav-link">Train Timings</a>
+                    <a href="ticket.html" class="nav-link">Get Ticket</a>
+                    <a href="contact.html" class="nav-link active">Contact</a>
+                </nav>
+
+                <div class="nav-auth">
+                    <a href="login.html" class="book-now-btn">Book Now <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <button class="mobile-toggle">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Banner Section -->
+    <section class="timings-banner" style="background-image: url('assets/images/contact-bnr.png'); background-position: center; background-size: cover;">
+        <div class="banner-content">
+            <h1 class="banner-title"><span class="word-1">Contact</span><span class="word-2">Us</span></h1>
+        </div>
+    </section>
+
+    <!-- Main Contact Section -->
+    <main class="timetables-main" style="position: relative; z-index: 10; overflow: hidden;">
+        
+        <!-- Train (2) Background Image (Outside container, aligned perfectly to the right side of the screen with 0 margin) -->
+        <img src="assets/images/train/2.png" alt="Futuristic Train Background" style="position: absolute; right: -120px; top: 50%; transform: translateY(-54%); height: 1150px; width: auto; object-fit: contain; pointer-events: none; opacity: 0; z-index: 1; filter: drop-shadow(0 0 55px rgba(12,186,177,0.45)); max-width: 95vw;">
+
+        <div id="contact-card-container" class="search-container glass-panel" style="margin-top: 40px; max-width: 1100px; padding: 0; border-radius: 24px; box-shadow: 0 15px 45px rgba(0,0,0,0.15); overflow: hidden; position: relative; border: 1px solid rgba(12, 186, 177, 0.2); z-index: 5; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); background: rgba(255, 255, 255, 0.28); opacity: 0;">
+            
+            <!-- Glow follower circle -->
+            <div class="contact-glow-follower" style="position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(12, 186, 177, 0.18) 0%, rgba(12, 186, 177, 0) 70%); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s ease; z-index: 1;"></div>
+
+            <!-- Simulated Shadcn corner plus decorations -->
+            <span class="contact-plus-decoration" style="top: 8px; left: 8px;">+</span>
+            <span class="contact-plus-decoration" style="top: 8px; right: 8px;">+</span>
+            <span class="contact-plus-decoration" style="bottom: 8px; left: 8px;">+</span>
+            <span class="contact-plus-decoration" style="bottom: 8px; right: 8px;">+</span>
+
+            <!-- Inner Layout Grid -->
+            <div class="contact-grid-card">
+                
+                <!-- Left Section (Title, Desc, and Contact Infos) -->
+                <div class="contact-left-panel" style="position: relative; z-index: 2;">
+                    <div style="margin-top: 20px; margin-bottom: 30px;">
+                        <h1 class="contact-title" style="font-weight: 800; background: linear-gradient(135deg, var(--primary) 0%, #0ab0a7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; line-height: 1.1; letter-spacing: -1px; display: inline-block;">Get in touch</h1>
+                        <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; max-width: 580px; font-weight: 500;">
+                            If you have any questions regarding our high-speed railway services, schedules, bookings, or cancellations, please drop us a message. Our elite support team responds within 1 business day.
+                        </p>
+                    </div>
+
+                    <!-- Contact Details Sub-grid -->
+                    <div class="contact-info-subgrid">
+                        <!-- Detail 1: Email -->
+                        <div class="contact-info-card">
+                            <div class="contact-info-icon">
+                                <i class="ph ph-envelope-simple"></i>
+                            </div>
+                            <div class="contact-info-text">
+                                <p class="contact-info-label">Email Address</p>
+                                <a href="mailto:support@raftarrailway.com" class="contact-info-value">support@raftarrailway.com</a>
+                            </div>
+                        </div>
+
+                        <!-- Detail 2: Phone -->
+                        <div class="contact-info-card">
+                            <div class="contact-info-icon">
+                                <i class="ph ph-phone"></i>
+                            </div>
+                            <div class="contact-info-text">
+                                <p class="contact-info-label">Helpline</p>
+                                <a href="tel:+923121234567" class="contact-info-value">+92 312 1234567</a>
+                            </div>
+                        </div>
+
+                        <!-- Detail 3: Address (Col span 2) -->
+                        <div class="contact-info-card" style="grid-column: 1 / -1;">
+                            <div class="contact-info-icon">
+                                <i class="ph ph-map-pin"></i>
+                            </div>
+                            <div class="contact-info-text">
+                                <p class="contact-info-label">Address</p>
+                                <p class="contact-info-value" style="margin: 0; word-break: break-word;">Raftar HQ, Faisalabad Railway Station, Faisalabad, Pakistan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Section (Contact Form) -->
+                <div class="contact-right-panel" style="background: rgba(255,255,255,0.03); display: flex; align-items: center; justify-content: center; position: relative; z-index: 2;">
+                    <form id="contact-form" style="width: 100%; display: flex; flex-direction: column; gap: 18px;">
+                        
+                        <!-- Input Name -->
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <label class="contact-label">Full Name</label>
+                            <input type="text" placeholder="Enter your name" required class="contact-input">
+                        </div>
+
+                        <!-- Input Email -->
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <label class="contact-label">Email Address</label>
+                            <input type="email" placeholder="example@email.com" required class="contact-input">
+                        </div>
+
+                        <!-- Input Phone -->
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <label class="contact-label">Phone Number</label>
+                            <input type="tel" placeholder="+92 312 1234567" required class="contact-input">
+                        </div>
+
+                        <!-- Textarea Message -->
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <label class="contact-label">Message</label>
+                            <textarea placeholder="Write your message here..." required class="contact-input" style="min-height: 100px; resize: vertical; font-family: inherit;"></textarea>
+                        </div>
+
+                        <!-- Button -->
+                        <button type="submit" class="search-submit-btn" style="width: 100%; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; cursor: pointer; margin-top: 10px;">
+                            <i class="ph ph-paper-plane-tilt"></i> Submit
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <section class="footer-section">
+        <footer class="modern-footer">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <span class="brand-name">RAFTAR</span>
+                        <p class="brand-desc">Next-generation high-speed railway system. Safe, reliable, and lightning fast.</p>
+                    </div>
+
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Email"><i class="ph ph-envelope-simple"></i></a>
+                    </div>
+
+                    <div class="footer-nav">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="timetables.html">Timetables</a>
+                        <a href="ticket.html">Get Ticket</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="copyright">© 2026 RAFTAR. All rights reserved.</p>
+                    <a href="#" class="creator-link">Develop by Raftar Team</a>
+                </div>
+            </div>
+
+            <!-- Huge Background Text -->
+            <div class="footer-bg-text">RAFTAR</div>
+
+            <!-- Bottom Floating Logo -->
+            <div class="footer-floating-logo">
+                <div class="floating-logo-inner">
+                    <i class="ph-fill ph-train text-background"></i>
+                </div>
+            </div>
+
+            <!-- Decorative Bottom Line & Shadow -->
+            <div class="footer-bottom-line"></div>
+            <div class="footer-bottom-shadow"></div>
+        </footer>
+    </section>
+
+    <!-- GSAP Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/animation.js"></script>
+</body>
+</html>

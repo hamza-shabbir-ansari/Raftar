@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <title>About Us - Raftar Railway</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animation.css">
+</head>
+
+<body>
+
+
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="Raftar Logo" class="logo-img">
+            </a>
+
+            <div class="nav-pill">
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link active">About</a>
+                    <a href="timetables.html" class="nav-link">Train Timings</a>
+                    <a href="ticket.html" class="nav-link">Get Ticket</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+
+                <div class="nav-auth">
+                    <a href="login.html" class="book-now-btn">Book Now <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <button class="mobile-toggle">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Banner Section -->
+    <section class="timings-banner"
+        style="background-image: url('assets/images/about-bnr.png'); background-position: center; background-size: cover;">
+        <div class="banner-content">
+            <h1 class="banner-title"><span class="word-1">About</span><span class="word-2">Raftar</span></h1>
+        </div>
+    </section>
+
+    <!-- About Content Section -->
+    <main class="timetables-main" style="position: relative; z-index: 10; padding: 120px 20px; overflow: hidden; background: linear-gradient(to bottom, #fafdfd 0%, #f3faf9 30%, #ffffff 70%, #f4fbf9 100%);">
+        
+        <!-- Glowing mouse spot follower exactly like in contact card -->
+        <div class="about-glow-follower" style="position: absolute; width: 450px; height: 450px; background: radial-gradient(circle, rgba(12, 186, 177, 0.16) 0%, rgba(12, 186, 177, 0) 70%); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s ease; z-index: 2;"></div>
+        
+        <!-- Soft Ambient Glowing Halos representing high-end theme -->
+        <div class="cyber-ambient-glow-1"></div>
+        <div class="cyber-ambient-glow-2"></div>
+        <div class="cyber-ambient-glow-3"></div>
+        
+        <!-- Header Banner title details -->
+        <div style="text-align: center; max-width: 850px; margin: -50px auto 80px;">
+            <span style="color: var(--primary); font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 4px; display: block; margin-bottom: 12px;">// CORE PLATFORM FEATURES</span>
+            <h2 style="font-size: 3.2rem; font-weight: 800; color: #0a0c12; line-height: 1.15; margin-bottom: 24px; letter-spacing: -1px;">
+                Raftar <span style="background: linear-gradient(135deg, var(--primary) 0%, #0ab0a7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Booking Architecture</span>
+            </h2>
+            <p style="color: var(--text-muted); font-size: 1.15rem; line-height: 1.65; font-weight: 500; max-width: 720px; margin: 0 auto;">
+                Experience the sub-second ticket booking ledger, real-time schedule telemetry, and automated transaction protocols built for lightning transit speeds.
+            </p>
+        </div>
+
+        <!-- 3-Column Staggered HUD Grid Showcase -->
+        <div class="showcase-grid">
+
+            <!-- CENTER COLUMN: Colossal Sticky Maglev Bullet Train -->
+            <div class="train-col">
+                <!-- Glowing central cyber track line -->
+                <div class="cyber-track-line" style="background: linear-gradient(to bottom, transparent, rgba(12, 186, 177, 0.22) 15%, rgba(12, 186, 177, 0.22) 85%, transparent);"></div>
+                <div class="sticky-train-container">
+                    <!-- MONOSPACE HUD SPEC BAR -->
+                    <span class="hud-pill" style="margin-bottom: 15px; box-shadow: 0 0 15px rgba(12, 186, 177, 0.12); padding: 5px 12px; font-size: 0.75rem;">
+                        <span class="hud-dot"></span> [ MODEL: RAFTAR-V33 HYPERION ]
+                    </span>
+                    <!-- Colossal Levitating Bullet Train Image -->
+                    <img class="levitating-train" src="assets/images/about.png" alt="Raftar Bullet Train" style="width: 290px; filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.12)); pointer-events: auto;">
+                    <!-- Spec details overlay -->
+                    <div style="margin-top: 18px; text-align: center; font-family: 'Consolas', 'Courier New', Courier, monospace; font-size: 0.85rem; color: var(--text-dark); font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">
+                        <span>// RAFTAR BULLET TRAIN //</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 1: Live GPS Tracking (LEFT COLUMN - ROW 1) -->
+            <div class="hud-card card-left-1">
+                <!-- Four Gaming HUD Bracket Corners -->
+                <div class="hud-bracket top-left"></div>
+                <div class="hud-bracket top-right"></div>
+                <div class="hud-bracket bottom-left"></div>
+                <div class="hud-bracket bottom-right"></div>
+
+                <!-- HUD Pill Header -->
+                <span class="hud-pill"><span class="hud-dot"></span> NODE // 01</span>
+                
+                <!-- Icon & Content -->
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div class="hud-icon-wrapper" style="width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(12, 186, 177, 0.2); background: rgba(12, 186, 177, 0.05); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                        <i class="ph ph-map-trifold" style="font-size: 1.3rem; color: var(--primary); transition: color 0.3s ease;"></i>
+                    </div>
+                    <h3 class="hud-title" style="font-size: 1.05rem; font-weight: 800; color: var(--text-dark); transition: color 0.3s ease;">Live GPS Tracking</h3>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; font-weight: 500; margin: 0 0 10px 0;">
+                    Raftar uses advanced GPS telemetry systems to stream precise live location data directly to the user dashboard. Track ETA and speed in real-time.
+                </p>
+
+                <!-- Gaming dashboard metrics -->
+                <div class="hud-stats-grid">
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-label">GPS Update</span>
+                        <span class="hud-stat-val" style="color: var(--primary);">1.2 Sec</span>
+                    </div>
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-label">Accuracy</span>
+                        <span class="hud-stat-val">99.9%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2: Smart Ticketing (RIGHT COLUMN - ROW 2) -->
+            <div class="hud-card card-right-2">
+                <!-- Four Gaming HUD Bracket Corners -->
+                <div class="hud-bracket top-left"></div>
+                <div class="hud-bracket top-right"></div>
+                <div class="hud-bracket bottom-left"></div>
+                <div class="hud-bracket bottom-right"></div>
+
+                <!-- HUD Pill Header -->
+                <span class="hud-pill"><span class="hud-dot"></span> NODE // 02</span>
+                
+                <!-- Icon & Content -->
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div class="hud-icon-wrapper" style="width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(12, 186, 177, 0.2); background: rgba(12, 186, 177, 0.05); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                        <i class="ph ph-qr-code" style="font-size: 1.3rem; color: var(--primary); transition: color 0.3s ease;"></i>
+                    </div>
+                    <h3 class="hud-title" style="font-size: 1.05rem; font-weight: 800; color: var(--text-dark); transition: color 0.3s ease;">Smart Ticketing</h3>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; font-weight: 500; margin: 0 0 10px 0;">
+                    Generate secure automated QR passes and book reservations within 30 seconds. Seamless digital integration ensures zero paper waste at stations.
+                </p>
+
+                <!-- Gaming dashboard metrics -->
+                <div class="hud-stats-grid">
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-label">Gen Speed</span>
+                        <span class="hud-stat-val" style="color: var(--primary);">&lt; 0.5s</span>
+                    </div>
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-label">Validation</span>
+                        <span class="hud-stat-val">Instant</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3: Dynamic Route AI (LEFT COLUMN - ROW 3) -->
+            <div class="hud-card card-left-3">
+                <!-- Four Gaming HUD Bracket Corners -->
+                <div class="hud-bracket top-left"></div>
+                <div class="hud-bracket top-right"></div>
+                <div class="hud-bracket bottom-left"></div>
+                <div class="hud-bracket bottom-right"></div>
+
+                <!-- HUD Pill Header -->
+                <span class="hud-pill"><span class="hud-dot"></span> NODE // 03</span>
+                
+                <!-- Icon & Content -->
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div class="hud-icon-wrapper" style="width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(12, 186, 177, 0.2); background: rgba(12, 186, 177, 0.05); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                        <i class="ph ph-chart-line-up" style="font-size: 1.3rem; color: var(--primary); transition: color 0.3s ease;"></i>
+                    </div>
+                    <h3 class="hud-title" style="font-size: 1.05rem; font-weight: 800; color: var(--text-dark); transition: color 0.3s ease;">Dynamic Route AI</h3>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; font-weight: 500; margin: 0 0 10px 0;">
+                    Our platform features built-in dynamic pricing models and AI scheduling engines to automatically locate and compute optimal fares for passengers.
+                </p>
+
+                <!-- Gaming dashboard metrics -->
+                <div class="hud-stats-grid">
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-label">Calc Rate</span>
+                        <span class="hud-stat-val" style="color: var(--primary);">10k/sec</span>
+                    </div>
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-label">Min Fare</span>
+                        <span class="hud-stat-val">Optimal</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4: Automated Refunds (RIGHT COLUMN - ROW 4) -->
+            <div class="hud-card card-right-4">
+                <!-- Four Gaming HUD Bracket Corners -->
+                <div class="hud-bracket top-left"></div>
+                <div class="hud-bracket top-right"></div>
+                <div class="hud-bracket bottom-left"></div>
+                <div class="hud-bracket bottom-right"></div>
+
+                <!-- HUD Pill Header -->
+                <span class="hud-pill"><span class="hud-dot"></span> NODE // 04</span>
+                
+                <!-- Icon & Content -->
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div class="hud-icon-wrapper" style="width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(12, 186, 177, 0.2); background: rgba(12, 186, 177, 0.05); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                        <i class="ph ph-arrows-clockwise" style="font-size: 1.3rem; color: var(--primary); transition: color 0.3s ease;"></i>
+                    </div>
+                    <h3 class="hud-title" style="font-size: 1.05rem; font-weight: 800; color: var(--text-dark); transition: color 0.3s ease;">Automated Refunds</h3>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; font-weight: 500; margin: 0 0 10px 0;">
+                    Cancel reservations in one click directly from your client dashboard. Payments are securely returned via automated gateway ledgers instantly.
+                </p>
+
+                <!-- Gaming dashboard metrics -->
+                <div class="hud-stats-grid">
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-label">Refund</span>
+                        <span class="hud-stat-val" style="color: var(--primary);">Instant</span>
+                    </div>
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-label">Protocol</span>
+                        <span class="hud-stat-val">Auto-Cancel</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 5: Admin Supervision (LEFT COLUMN - ROW 5) -->
+            <div class="hud-card card-left-5">
+                <!-- Four Gaming HUD Bracket Corners -->
+                <div class="hud-bracket top-left"></div>
+                <div class="hud-bracket top-right"></div>
+                <div class="hud-bracket bottom-left"></div>
+                <div class="hud-bracket bottom-right"></div>
+
+                <!-- HUD Pill Header -->
+                <span class="hud-pill"><span class="hud-dot"></span> NODE // 05</span>
+                
+                <!-- Icon & Content -->
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div class="hud-icon-wrapper" style="width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(12, 186, 177, 0.2); background: rgba(12, 186, 177, 0.05); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                        <i class="ph ph-terminal-window" style="font-size: 1.3rem; color: var(--primary); transition: color 0.3s ease;"></i>
+                    </div>
+                    <h3 class="hud-title" style="font-size: 1.05rem; font-weight: 800; color: var(--text-dark); transition: color 0.3s ease;">Admin Supervision</h3>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; font-weight: 500; margin: 0 0 10px 0;">
+                    Centralized supervision panel allowing admins to effortlessly add station nodes, edit schedules, update fares, and supervise active journeys.
+                </p>
+
+                <!-- Gaming dashboard metrics -->
+                <div class="hud-stats-grid">
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-label">Sync Time</span>
+                        <span class="hud-stat-val" style="color: var(--primary);">Realtime</span>
+                    </div>
+                    <div class="hud-stat-item">
+                        <span class="hud-stat-label">Control</span>
+                        <span class="hud-stat-val">Global</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <section class="footer-section">
+        <footer class="modern-footer">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <span class="brand-name">RAFTAR</span>
+                        <p class="brand-desc">Next-generation high-speed railway system. Safe, reliable, and lightning
+                            fast.</p>
+                    </div>
+
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Email"><i class="ph ph-envelope-simple"></i></a>
+                    </div>
+
+                    <div class="footer-nav">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="timetables.html">Timetables</a>
+                        <a href="ticket.html">Get Ticket</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="copyright">© 2026 RAFTAR. All rights reserved.</p>
+                    <a href="#" class="creator-link">Develop by Raftar Team</a>
+                </div>
+            </div>
+
+            <!-- Huge Background Text -->
+            <div class="footer-bg-text">RAFTAR</div>
+
+            <!-- Bottom Floating Logo -->
+            <div class="footer-floating-logo">
+                <div class="floating-logo-inner">
+                    <i class="ph-fill ph-train text-background"></i>
+                </div>
+            </div>
+
+            <!-- Decorative Bottom Line & Shadow -->
+            <div class="footer-bottom-line"></div>
+            <div class="footer-bottom-shadow"></div>
+        </footer>
+    </section>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/animation.js"></script>
+</body>
+</html>

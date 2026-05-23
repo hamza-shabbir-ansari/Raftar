@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <title>Raftar - Modern Railway System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- Global Interactive Mouse Glow Follower -->
+    <div class="index-glow-follower"
+        style="position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(12, 186, 177, 0.12) 0%, rgba(12, 186, 177, 0) 70%); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s ease; z-index: 1;">
+    </div>
+
+    <!-- Restructured Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <!-- Left: Logo Image -->
+            <a href="#" class="logo">
+                <img src="assets/images/logo.png" alt="Raftar Logo" class="logo-img">
+            </a>
+
+            <!-- Right: Pill Container for Links & Button -->
+            <div class="nav-pill">
+                <!-- Links -->
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="timetables.html" class="nav-link">Train Timings</a>
+                    <a href="ticket.html" class="nav-link">Get Ticket</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="nav-auth">
+                    <a href="login.html" class="book-now-btn">Book Now <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Hamburger Menu (Moved outside for better mobile layout) -->
+            <button class="mobile-toggle">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Futuristic Hero Section -->
+    <main class="hero">
+        <div class="hero-container">
+            <!-- Left Side: Information -->
+            <div class="hero-text-side">
+                <div class="hero-text">
+                    <h1 class="hero-title" id="train-name">Raftar <span>Express</span></h1>
+                    <p class="hero-subtitle" id="train-desc">Next-generation high-speed railway system. Safe, reliable,
+                        and lightning fast.</p>
+                </div>
+
+                <!-- Futuristic Data Cards -->
+                <div class="hero-stats">
+                    <div class="stat-card stat-card-1">
+                        <span class="stat-label">TOP SPEED</span>
+                        <h3 class="stat-value" id="train-speed">350 <small>km/h</small></h3>
+                    </div>
+                    <div class="stat-card stat-card-2">
+                        <span class="stat-label">ENGINE TYPE</span>
+                        <h3 class="stat-value" id="train-engine">MAGLEV <small>V9</small></h3>
+                    </div>
+                    <div class="stat-card stat-card-3">
+                        <span class="stat-label">CAPACITY</span>
+                        <h3 class="stat-value" id="train-capacity">850 <small>PASSENGERS</small></h3>
+                    </div>
+                </div>
+
+                <a href="login.html" class="hero-cta">Book Your Ticket <i class="ph ph-arrow-right"></i></a>
+            </div>
+
+            <!-- Right Side: Train Image & Controls -->
+            <div class="hero-image-side">
+                <div class="train-display">
+                    <img src="assets/images/train/1.png" alt="High Speed Train" class="train-img" id="train-image">
+                </div>
+
+                <!-- Futuristic Controls -->
+                <div class="hero-controls">
+                    <button class="control-btn" id="prev-btn"><i class="ph ph-caret-left"></i></button>
+                    <button class="control-btn" id="next-btn"><i class="ph ph-caret-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Berlix Split Text Section -->
+    <section class="berlix-section">
+        <h2 class="berlix-title" id="berlix-title"></h2>
+    </section>
+
+    <!-- Video Showcase Section -->
+    <section class="video-section">
+        <div class="video-overlay"></div>
+        <video autoplay loop muted playsinline class="bg-video">
+            <source src="assets/images/hero-vid.mp4" type="video/mp4">
+        </video>
+        <div class="video-content">
+            <h2 class="video-title">Experience The Future</h2>
+            <p class="video-subtitle">Journey across the continent at breakneck speeds, with unparalleled luxury and
+                safety.</p>
+        </div>
+    </section>
+
+    <!-- Flip Links Section -->
+    <section class="flip-links-section">
+        <a href="#destinations" class="flip-link">Destinations</a>
+        <a href="#timetables" class="flip-link">Timetables</a>
+        <a href="#fleet" class="flip-link">Our Fleet</a>
+        <a href="#support" class="flip-link">Support</a>
+    </section>
+
+    <!-- About Spotlight Section -->
+    <section class="about-spotlight" id="about">
+        <h1 class="about-main-title" id="about-title">ABOUT PLATFORM</h1>
+        <div class="spotlight-container">
+            <!-- Left: Text Block -->
+            <div class="spotlight-text">
+                <div class="spotlight-label">
+                    <div class="spotlight-line"></div>
+                    <span class="spotlight-label-text">Proprietary Tech</span>
+                </div>
+
+                <h2 class="spotlight-title">
+                    <span class="title-top">Raftar</span>
+                    <span class="title-bottom">Portal</span>
+                </h2>
+
+                <p class="spotlight-desc">
+                    A high-end, responsive booking engine powered by real-time GPS telemetry, active route-calculating
+                    AI, automated refund ledgers, and global admin controls.
+                </p>
+
+                <a href="about.html" class="spotlight-cta" style="text-decoration: none; color: inherit;">
+                    <div class="cta-icon">
+                        <i class="ph ph-arrow-up-right"></i>
+                    </div>
+                    <span class="cta-text">Explore</span>
+                </a>
+            </div>
+
+            <!-- Right: Image Block -->
+            <div class="spotlight-image-block">
+                <div class="spotlight-frame-outline"></div>
+                <div class="spotlight-image-container">
+                    <img src="assets/images/home-about.png" alt="Raftar Platform Spotlight" class="spotlight-img">
+                    <div class="spotlight-overlay"></div>
+                    <!-- Corner accents -->
+                    <div class="accent top-left-v"></div>
+                    <div class="accent top-left-h"></div>
+                    <div class="accent bottom-right-v"></div>
+                    <div class="accent bottom-right-h"></div>
+                </div>
+                <span class="spotlight-index">01</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="reviews">
+        <h1 class="about-main-title" id="testimonials-title">CLIENTS SAY</h1>
+        <div class="test-container">
+            <!-- Images -->
+            <div class="test-image-container" id="test-images"></div>
+
+            <!-- Content -->
+            <div class="test-content">
+                <div id="test-text-wrapper" style="min-height: 200px;"></div>
+                <div class="test-controls">
+                    <button class="test-btn" id="test-prev" aria-label="Previous"><i
+                            class="ph ph-arrow-left"></i></button>
+                    <button class="test-btn" id="test-next" aria-label="Next"><i class="ph ph-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <section class="footer-section">
+        <footer class="modern-footer">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <span class="brand-name">RAFTAR</span>
+                        <p class="brand-desc">Next-generation high-speed railway system. Safe, reliable, and lightning
+                            fast.</p>
+                    </div>
+
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Email"><i class="ph ph-envelope-simple"></i></a>
+                    </div>
+
+                    <div class="footer-nav">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="timetables.html">Timetables</a>
+                        <a href="ticket.html">Get Ticket</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="copyright">© 2026 RAFTAR. All rights reserved.</p>
+                    <a href="#" class="creator-link">Develop by Raftar Team</a>
+                </div>
+            </div>
+
+            <!-- Huge Background Text -->
+            <div class="footer-bg-text">RAFTAR</div>
+
+            <!-- Bottom Floating Logo -->
+            <div class="footer-floating-logo">
+                <div class="floating-logo-inner">
+                    <i class="ph-fill ph-train text-background"></i>
+                </div>
+            </div>
+
+            <!-- Decorative Bottom Line & Shadow -->
+            <div class="footer-bottom-line"></div>
+            <div class="footer-bottom-shadow"></div>
+        </footer>
+    </section>
+
+    <!-- GSAP Script & ScrollTrigger Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/animation.js"></script>
+</body>
+
+</html>

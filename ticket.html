@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <title>Book Ticket - Raftar Railway</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animation.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="Raftar Logo" class="logo-img">
+            </a>
+
+            <div class="nav-pill">
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="timetables.html" class="nav-link">Train Timings</a>
+                    <a href="ticket.html" class="nav-link active">Get Ticket</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+
+                <div class="nav-auth">
+                    <a href="login.html" class="book-now-btn">Book Now <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <button class="mobile-toggle">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Banner Section -->
+    <section class="timings-banner"
+        style="background-image: url('assets/images/ticket-bnr.png'); background-position: center; background-size: cover;">
+        <div class="banner-content">
+            <h1 class="banner-title"><span class="word-1">Get</span><span class="word-2">Ticket</span></h1>
+        </div>
+    </section>
+
+    <!-- Main Booking Section -->
+    <main class="timetables-main" style="position: relative; z-index: 10; overflow: hidden;">
+
+        <!-- Train (1) Background Image (Outside container, aligned perfectly to the right side of the screen with 0 margin) -->
+        <img src="assets/images/train/1.png" alt="Futuristic Train Background"
+            style="position: absolute; right: -120px; top: 50%; transform: translateY(-54%); height: 1150px; width: auto; object-fit: contain; pointer-events: none; opacity: 0; z-index: 1; filter: drop-shadow(0 0 55px rgba(12,186,177,0.45)); max-width: 95vw;">
+
+        <div id="ticket-card-container" class="search-container glass-panel"
+            style="max-width: 900px; box-shadow: 0 15px 45px rgba(0,0,0,0.15); position: relative; overflow: visible; z-index: 5; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); background: rgba(255, 255, 255, 0.28); opacity: 0;">
+
+            <!-- Glow follower circle -->
+            <div class="ticket-glow-follower"
+                style="position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(12, 186, 177, 0.18) 0%, rgba(12, 186, 177, 0) 70%); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s ease; z-index: 1;">
+            </div>
+
+            <!-- Interactive Tabs -->
+            <div class="booking-tabs">
+                <button class="booking-tab-btn active" data-tab="book">
+                    <i class="ph ph-ticket"></i> Book Ticket
+                </button>
+                <button class="booking-tab-btn" data-tab="cancel">
+                    <i class="ph ph-x-circle"></i> Cancel Ticket
+                </button>
+                <button class="booking-tab-btn" data-tab="pnr">
+                    <i class="ph ph-magnifying-glass"></i> PNR Status
+                </button>
+            </div>
+
+            <!-- Booking Form Wizard -->
+            <div id="booking-wizard-container" style="position: relative; z-index: 2;">
+                <h2
+                    style="font-size: 2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 5px; text-align: center;">
+                    Book Your Journey</h2>
+                <p
+                    style="color: var(--text-muted); font-size: 1rem; text-align: center; margin-bottom: 30px; font-weight: 500;">
+                    Enter details to generate your digital boarding pass instantly.</p>
+
+                <form id="booking-form" class="booking-wizard-form"
+                    style="display: flex; flex-direction: column; gap: 25px;">
+                    <!-- Row 1: From & To Custom Dropdowns -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div class="input-group"
+                            style="background: rgba(255,255,255,0.7); border: 1px solid rgba(12, 186, 177, 0.15); border-radius: 14px; padding: 12px 16px;">
+                            <i class="ph ph-map-pin" style="font-size: 1.8rem; color: var(--primary);"></i>
+                            <div class="input-wrapper">
+                                <label
+                                    style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">From</label>
+                                <div class="custom-dropdown" id="from-dropdown" data-value="Karachi (KHI)">
+                                    <div class="dropdown-selected"
+                                        style="font-size: 1.1rem; font-weight: 700; color: var(--text-dark);">Karachi
+                                        (KHI) <i class="ph ph-caret-down"></i></div>
+                                    <div class="dropdown-options">
+                                        <div class="dropdown-item">Karachi (KHI)</div>
+                                        <div class="dropdown-item">Lahore (LHE)</div>
+                                        <div class="dropdown-item">Islamabad (ISB)</div>
+                                        <div class="dropdown-item">Peshawar (PEW)</div>
+                                        <div class="dropdown-item">Quetta (UET)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group"
+                            style="background: rgba(255,255,255,0.7); border: 1px solid rgba(12, 186, 177, 0.15); border-radius: 14px; padding: 12px 16px;">
+                            <i class="ph ph-map-pin" style="font-size: 1.8rem; color: var(--primary);"></i>
+                            <div class="input-wrapper">
+                                <label
+                                    style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">To</label>
+                                <div class="custom-dropdown" id="to-dropdown" data-value="Lahore (LHE)">
+                                    <div class="dropdown-selected"
+                                        style="font-size: 1.1rem; font-weight: 700; color: var(--text-dark);">Lahore
+                                        (LHE) <i class="ph ph-caret-down"></i></div>
+                                    <div class="dropdown-options">
+                                        <div class="dropdown-item">Lahore (LHE)</div>
+                                        <div class="dropdown-item">Karachi (KHI)</div>
+                                        <div class="dropdown-item">Islamabad (ISB)</div>
+                                        <div class="dropdown-item">Peshawar (PEW)</div>
+                                        <div class="dropdown-item">Quetta (UET)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Date & Class Selector -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div class="input-group"
+                            style="background: rgba(255,255,255,0.7); border: 1px solid rgba(12, 186, 177, 0.15); border-radius: 14px; padding: 12px 16px;">
+                            <i class="ph ph-calendar-blank" style="font-size: 1.8rem; color: var(--primary);"></i>
+                            <div class="input-wrapper">
+                                <label
+                                    style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Departure
+                                    Date</label>
+                                <input type="date" id="dep-date" value="2026-05-20"
+                                    style="font-size: 1.1rem; font-weight: 700; color: var(--text-dark);">
+                            </div>
+                        </div>
+
+                        <div class="input-group"
+                            style="background: rgba(255,255,255,0.7); border: 1px solid rgba(12, 186, 177, 0.15); border-radius: 14px; padding: 12px 16px;">
+                            <i class="ph ph-armchair" style="font-size: 1.8rem; color: var(--primary);"></i>
+                            <div class="input-wrapper">
+                                <label
+                                    style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Travel
+                                    Class</label>
+                                <div class="custom-dropdown" id="class-dropdown" data-value="First AC (1AC)">
+                                    <div class="dropdown-selected"
+                                        style="font-size: 1.1rem; font-weight: 700; color: var(--text-dark);">First AC
+                                        (1AC) <i class="ph ph-caret-down"></i></div>
+                                    <div class="dropdown-options">
+                                        <div class="dropdown-item">First AC (1AC)</div>
+                                        <div class="dropdown-item">Second AC (2AC)</div>
+                                        <div class="dropdown-item">Third AC (3AC)</div>
+                                        <div class="dropdown-item">Sleeper Class</div>
+                                        <div class="dropdown-item">General Class</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2.5: Train Selector Custom Dropdown -->
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+                        <div class="input-group"
+                            style="background: rgba(255,255,255,0.7); border: 1px solid rgba(12, 186, 177, 0.15); border-radius: 14px; padding: 12px 16px;">
+                            <i class="ph ph-train" style="font-size: 1.8rem; color: var(--primary);"></i>
+                            <div class="input-wrapper">
+                                <label
+                                    style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Select
+                                    Train</label>
+                                <div class="custom-dropdown" id="train-dropdown" data-value="Raftar Express">
+                                    <div class="dropdown-selected"
+                                        style="font-size: 1.1rem; font-weight: 700; color: var(--text-dark);">Raftar
+                                        Express <i class="ph ph-caret-down"></i></div>
+                                    <div class="dropdown-options">
+                                        <div class="dropdown-item">Raftar Express</div>
+                                        <div class="dropdown-item">Thunder Bolt</div>
+                                        <div class="dropdown-item">Silver Line</div>
+                                        <div class="dropdown-item">Neon Rider</div>
+                                        <div class="dropdown-item">Quantum Leap</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Passenger Information -->
+                    <div style="border-top: 1px solid rgba(0,0,0,0.05); padding-top: 25px; margin-top: 5px;">
+                        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-dark); margin-bottom: 15px;">
+                            Passenger Details</h3>
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                            <div class="input-group"
+                                style="background: rgba(255,255,255,0.7); border: 1px solid rgba(12, 186, 177, 0.15); border-radius: 14px; padding: 12px 16px;">
+                                <i class="ph ph-user" style="font-size: 1.8rem; color: var(--primary);"></i>
+                                <div class="input-wrapper">
+                                    <label
+                                        style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Full
+                                        Name</label>
+                                    <input type="text" id="passenger-name" placeholder="E.g. Hamza Shabbir" required
+                                        style="font-size: 1.1rem; font-weight: 700; color: var(--text-dark);">
+                                </div>
+                            </div>
+
+                            <div class="input-group"
+                                style="background: rgba(255,255,255,0.7); border: 1px solid rgba(12, 186, 177, 0.15); border-radius: 14px; padding: 12px 16px;">
+                                <i class="ph ph-identification-card"
+                                    style="font-size: 1.8rem; color: var(--primary);"></i>
+                                <div class="input-wrapper">
+                                    <label
+                                        style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">CNIC
+                                        Number</label>
+                                    <input type="text" id="passenger-cnic" placeholder="42101-XXXXXXX-X" required
+                                        style="font-size: 1.1rem; font-weight: 700; color: var(--text-dark);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="search-submit-btn"
+                        style="width: 100%; padding: 16px; border-radius: 14px; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px;">
+                        <i class="ph ph-ticket"></i> Confirm & Book Ticket
+                    </button>
+                </form>
+            </div>
+
+            <!-- Cancel Ticket Wizard -->
+            <div id="cancel-wizard-container"
+                style="display: none; animation: fadeInUp 0.6s ease forwards; position: relative; z-index: 2;">
+                <h2
+                    style="font-size: 2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 5px; text-align: center;">
+                    Ticket Cancellation</h2>
+                <p
+                    style="color: var(--text-muted); font-size: 1rem; text-align: center; margin-bottom: 30px; font-weight: 500;">
+                    Enter your 6-digit PNR number to cancel your booking and calculate refunds.</p>
+
+                <form id="cancel-form"
+                    style="display: flex; flex-direction: column; gap: 20px; max-width: 500px; margin: 0 auto;">
+                    <div class="input-group"
+                        style="background: rgba(255,255,255,0.7); border: 1px solid rgba(12, 186, 177, 0.15); border-radius: 14px; padding: 12px 16px;">
+                        <i class="ph ph-hash" style="font-size: 1.8rem; color: var(--primary);"></i>
+                        <div class="input-wrapper">
+                            <label
+                                style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">PNR
+                                Number</label>
+                            <input type="text" id="cancel-pnr" placeholder="E.g. PNR-994820" required
+                                style="font-size: 1.1rem; font-weight: 700; color: var(--text-dark); text-transform: uppercase; background: transparent; border: none; outline: none; width: 100%;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="search-submit-btn"
+                        style="width: 100%; padding: 16px; border-radius: 14px; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; border: none; cursor: pointer;">
+                        <i class="ph ph-calculator"></i> Calculate Refund
+                    </button>
+                </form>
+
+                <!-- Cancellation Info / Calculation Result -->
+                <div id="cancel-result-container"
+                    style="display: none; margin-top: 30px; padding: 25px; background: rgba(255,255,255,0.85); border: 1px solid rgba(12, 186, 177, 0.15); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); animation: fadeInUp 0.4s ease;">
+                    <!-- Dynamic calculation details filled by JS -->
+                </div>
+            </div>
+
+            <!-- PNR Status Wizard -->
+            <div id="pnr-wizard-container"
+                style="display: none; animation: fadeInUp 0.6s ease forwards; position: relative; z-index: 2;">
+                <h2
+                    style="font-size: 2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 5px; text-align: center;">
+                    PNR Status Search</h2>
+                <p
+                    style="color: var(--text-muted); font-size: 1rem; text-align: center; margin-bottom: 30px; font-weight: 500;">
+                    Search your PNR number to check coach numbers, seat status, and live details.</p>
+
+                <form id="pnr-form"
+                    style="display: flex; flex-direction: column; gap: 20px; max-width: 500px; margin: 0 auto;">
+                    <div class="input-group"
+                        style="background: rgba(255,255,255,0.7); border: 1px solid rgba(12, 186, 177, 0.15); border-radius: 14px; padding: 12px 16px;">
+                        <i class="ph ph-magnifying-glass" style="font-size: 1.8rem; color: var(--primary);"></i>
+                        <div class="input-wrapper">
+                            <label
+                                style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">PNR
+                                Number</label>
+                            <input type="text" id="search-pnr" placeholder="E.g. PNR-994820" required
+                                style="font-size: 1.1rem; font-weight: 700; color: var(--text-dark); text-transform: uppercase; background: transparent; border: none; outline: none; width: 100%;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="search-submit-btn"
+                        style="width: 100%; padding: 16px; border-radius: 14px; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; border: none; cursor: pointer;">
+                        <i class="ph ph-magnifying-glass"></i> Check Status
+                    </button>
+                </form>
+
+                <!-- Search Result Container -->
+                <div id="pnr-result-container"
+                    style="display: none; margin-top: 30px; padding: 25px; background: rgba(255,255,255,0.85); border: 1px solid rgba(12, 186, 177, 0.15); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); animation: fadeInUp 0.4s ease;">
+                    <!-- Dynamic passenger details filled by JS -->
+                </div>
+            </div>
+
+            <!-- Boarding Pass Receipt Display (Initially Hidden) -->
+            <div id="booking-success-container"
+                style="display: none; animation: fadeInUp 0.6s ease forwards; position: relative; z-index: 2;">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div
+                        style="background: rgba(12, 186, 177, 0.1); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                        <i class="ph-fill ph-check-circle" style="font-size: 3rem; color: var(--primary);"></i>
+                    </div>
+                    <h2 style="font-size: 2rem; font-weight: 800; color: var(--text-dark); margin: 0;">Booking
+                        Confirmed!</h2>
+                    <p style="color: var(--text-muted); font-size: 1rem; margin-top: 5px;">Your digital boarding pass
+                        has been successfully generated.</p>
+                </div>
+
+                <!-- Digital Train Ticket (Boarding Pass Layout) -->
+                <div class="digital-ticket-card">
+                    <!-- Border glow decoration -->
+                    <div
+                        style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(12,186,177,0.1) 0%, transparent 70%); pointer-events: none;">
+                    </div>
+
+                    <!-- Ticket Header -->
+                    <div class="ticket-header">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="ph-fill ph-train" style="font-size: 2rem; color: var(--primary);"></i>
+                            <span
+                                style="font-weight: 800; font-size: 1.5rem; letter-spacing: 1px; color: #fff;">RAFTAR</span>
+                        </div>
+                        <div style="background: rgba(12, 186, 177, 0.15); border: 1px solid var(--primary); padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; color: var(--primary);"
+                            id="ticket-class-badge">
+                            BUSINESS CLASS
+                        </div>
+                    </div>
+
+                    <!-- Ticket Body -->
+                    <div class="ticket-body">
+                        <!-- Col 1: Passenger Info -->
+                        <div>
+                            <div style="margin-bottom: 15px;">
+                                <span
+                                    style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); text-transform: uppercase; font-weight: 600; display: block;">Passenger
+                                    Name</span>
+                                <span style="font-size: 1.15rem; font-weight: 700; color: #fff;" id="ticket-name">Hamza
+                                    Shabbir</span>
+                            </div>
+                            <div>
+                                <span
+                                    style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); text-transform: uppercase; font-weight: 600; display: block;">CNIC
+                                    Number</span>
+                                <span style="font-size: 1.15rem; font-weight: 700; color: #fff;"
+                                    id="ticket-cnic">42101-1234567-9</span>
+                            </div>
+                        </div>
+
+                        <!-- Col 2: Train Info -->
+                        <div>
+                            <div style="margin-bottom: 15px;">
+                                <span
+                                    style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); text-transform: uppercase; font-weight: 600; display: block;">Train
+                                    / Seat</span>
+                                <span style="font-size: 1.15rem; font-weight: 700; color: #fff;"
+                                    id="ticket-train">Raftar Express / Seat 24B</span>
+                            </div>
+                            <div>
+                                <span
+                                    style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); text-transform: uppercase; font-weight: 600; display: block;">Departure
+                                    Date</span>
+                                <span style="font-size: 1.15rem; font-weight: 700; color: #fff;" id="ticket-date">20 May,
+                                    2026</span>
+                            </div>
+                        </div>
+
+                        <!-- Col 3: Route Timeline -->
+                        <div>
+                            <span
+                                style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 5px;">Route</span>
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div style="text-align: left;">
+                                    <span style="font-size: 1.25rem; font-weight: 800; color: #fff;"
+                                        id="ticket-from-code">KHI</span>
+                                </div>
+                                <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                                    <i class="ph ph-arrow-right" style="font-size: 1.1rem; color: var(--primary);"></i>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span style="font-size: 1.25rem; font-weight: 800; color: #fff;"
+                                        id="ticket-to-code">LHE</span>
+                                </div>
+                            </div>
+                            <span
+                                style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7); display: block; margin-top: 5px;"
+                                id="ticket-route-full">Karachi to Lahore</span>
+                        </div>
+                    </div>
+
+                    <!-- Ticket Footer (Barcode & Print Actions) -->
+                    <div class="ticket-footer">
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <!-- Simulated barcode using styled lines -->
+                            <div
+                                style="display: flex; height: 35px; gap: 2px; align-items: stretch; background: #fff; padding: 6px; border-radius: 6px; width: 180px;">
+                                <div style="width: 2px; background: #000;"></div>
+                                <div style="width: 4px; background: #000;"></div>
+                                <div style="width: 1px; background: #000;"></div>
+                                <div style="width: 3px; background: #000;"></div>
+                                <div style="width: 1px; background: #000;"></div>
+                                <div style="width: 2px; background: #000;"></div>
+                                <div style="width: 4px; background: #000;"></div>
+                                <div style="width: 2px; background: #000;"></div>
+                                <div style="width: 1px; background: #000;"></div>
+                                <div style="width: 3px; background: #000;"></div>
+                                <div style="width: 1px; background: #000;"></div>
+                                <div style="width: 4px; background: #000;"></div>
+                                <div style="width: 2px; background: #000;"></div>
+                                <div style="width: 2px; background: #000;"></div>
+                                <div style="width: 3px; background: #000;"></div>
+                                <div style="width: 1px; background: #000;"></div>
+                            </div>
+                            <span style="font-size: 0.65rem; color: rgba(255, 255, 255, 0.5); letter-spacing: 2px;"
+                                id="ticket-pnr-label">TKT-99482019-RF</span>
+                        </div>
+
+                        <div class="ticket-fare-container" style="text-align: right;">
+                            <span
+                                style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); display: block; font-weight: 600; text-transform: uppercase;">Ticket
+                                Fare</span>
+                            <span style="font-size: 1.6rem; font-weight: 800; color: var(--primary);"
+                                id="ticket-fare">Rs. 8,500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ticket-actions" style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+                    <button class="book-now-btn" id="download-ticket-btn"
+                        style="padding: 12px 30px; display: flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--primary) 0%, #0aa097 100%); border: none;">
+                        <i class="ph ph-download-simple"></i> Download Ticket
+                    </button>
+                    <button class="book-now-btn" id="new-booking-btn"
+                        style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-dark); padding: 12px 30px;">
+                        Book Another
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <section class="footer-section">
+        <footer class="modern-footer">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <span class="brand-name">RAFTAR</span>
+                        <p class="brand-desc">Next-generation high-speed railway system. Safe, reliable, and lightning
+                            fast.</p>
+                    </div>
+
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Email"><i class="ph ph-envelope-simple"></i></a>
+                    </div>
+
+                    <div class="footer-nav">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="timetables.html">Timetables</a>
+                        <a href="ticket.html">Get Ticket</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="copyright">© 2026 RAFTAR. All rights reserved.</p>
+                    <a href="#" class="creator-link">Develop by Raftar Team</a>
+                </div>
+            </div>
+
+            <!-- Huge Background Text -->
+            <div class="footer-bg-text">RAFTAR</div>
+
+            <!-- Bottom Floating Logo -->
+            <div class="footer-floating-logo">
+                <div class="floating-logo-inner">
+                    <i class="ph-fill ph-train text-background"></i>
+                </div>
+            </div>
+
+            <!-- Decorative Bottom Line & Shadow -->
+            <div class="footer-bottom-line"></div>
+            <div class="footer-bottom-shadow"></div>
+        </footer>
+    </section>
+
+    <!-- html2canvas Script for Ticket Downloading -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- GSAP Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/animation.js"></script>
+</body>
+
+</html>

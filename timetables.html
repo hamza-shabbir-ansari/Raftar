@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <title>Train Timings - Raftar Railway</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animation.css">
+</head>
+
+<body>
+
+    <!-- Restructured Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <!-- Left: Logo Image -->
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="Raftar Logo" class="logo-img">
+            </a>
+
+            <!-- Right: Pill Container for Links & Button -->
+            <div class="nav-pill">
+                <!-- Links -->
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="timetables.html" class="nav-link active">Train Timings</a>
+                    <a href="ticket.html" class="nav-link">Get Ticket</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="nav-auth">
+                    <a href="login.html" class="book-now-btn">Book Now <i class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Hamburger Menu (Moved outside for better mobile layout) -->
+            <button class="mobile-toggle">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Banner Section -->
+    <section class="timings-banner">
+        <img src="assets/images/time-bnr.png" alt="Train Timings Banner" class="banner-img">
+        <div class="banner-content">
+            <h1 class="banner-title"><span class="word-1">Train</span><span class="word-2">Timings</span></h1>
+        </div>
+    </section>
+
+    <!-- Main Search Section -->
+    <main class="timetables-main">
+        <!-- Search Form Container -->
+        <div id="timetables-search-card" class="search-container glass-panel"
+            style="position: relative; overflow: visible;">
+            <!-- Glow follower circle -->
+            <div class="timetables-glow-follower"
+                style="position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(12, 186, 177, 0.18) 0%, rgba(12, 186, 177, 0) 70%); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s ease; z-index: 1;">
+            </div>
+
+            <form class="train-search-form" style="position: relative; z-index: 2;">
+                <div class="input-group">
+                    <i class="ph ph-map-pin"></i>
+                    <div class="input-wrapper">
+                        <label>From</label>
+                        <!-- Custom Select -->
+                        <div class="custom-dropdown" id="from-dropdown" data-value="Karachi (KHI)">
+                            <div class="dropdown-selected">Karachi (KHI) <i class="ph ph-caret-down"></i></div>
+                            <div class="dropdown-options">
+                                <div class="dropdown-item">Karachi (KHI)</div>
+                                <div class="dropdown-item">Lahore (LHE)</div>
+                                <div class="dropdown-item">Islamabad (ISB)</div>
+                                <div class="dropdown-item">Peshawar (PEW)</div>
+                                <div class="dropdown-item">Quetta (UET)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="search-divider">
+                    <i class="ph ph-arrows-left-right"></i>
+                </div>
+
+                <div class="input-group">
+                    <i class="ph ph-map-pin"></i>
+                    <div class="input-wrapper">
+                        <label>To</label>
+                        <!-- Custom Select -->
+                        <div class="custom-dropdown" id="to-dropdown" data-value="Lahore (LHE)">
+                            <div class="dropdown-selected">Lahore (LHE) <i class="ph ph-caret-down"></i></div>
+                            <div class="dropdown-options">
+                                <div class="dropdown-item">Lahore (LHE)</div>
+                                <div class="dropdown-item">Karachi (KHI)</div>
+                                <div class="dropdown-item">Islamabad (ISB)</div>
+                                <div class="dropdown-item">Peshawar (PEW)</div>
+                                <div class="dropdown-item">Quetta (UET)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="search-divider hidden-mobile"></div>
+
+                <div class="input-group">
+                    <i class="ph ph-calendar-blank"></i>
+                    <div class="input-wrapper">
+                        <label>Departure Date</label>
+                        <input type="date" id="dep-date" value="2026-05-20">
+                    </div>
+                </div>
+
+                <button type="button" class="search-submit-btn" id="search-btn">
+                    <i class="ph ph-magnifying-glass"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Train 33 Animation Container (Stretches full-width of the page, sticking to the left border with 0 margin) -->
+        <div class="train-33-small-wrap" style="position: relative; width: calc(100% + 40px); margin-left: -20px; height: 240px; overflow: hidden; margin-bottom: 12px; display: flex; align-items: flex-end; padding-bottom: 2px;">
+            <!-- Subtle Glowing Rail Track -->
+            <div class="train-33-rail" style="position: absolute; bottom: 0; left: 0; right: 0; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(12, 186, 177, 0.2) 15%, rgba(12, 186, 177, 0.65) 50%, rgba(12, 186, 177, 0.2) 85%, transparent); width: 100%;"></div>
+            
+            <!-- Train Image (33) (Sleek Futuristic train facing right, moving left to right) -->
+            <img src="assets/images/train/33.png" alt="Futuristic Train 33 Small" class="train-33-small-sprite" style="position: absolute; bottom: 1.5px; left: -80px; height: 200px; width: auto; object-fit: contain; pointer-events: none; opacity: 0; filter: drop-shadow(0 0 25px rgba(12,186,177,0.45)); z-index: 2;">
+        </div>
+
+        <!-- Fake Data / Results Section -->
+        <div class="results-container">
+            <h2 class="results-title">Available Trains</h2>
+            <p class="results-subtitle">Found 3 trains running between Karachi and Lahore on 20 May, 2026</p>
+
+            <div class="train-cards-wrapper">
+                <!-- Train Card 1 -->
+                <div class="train-card">
+                    <div class="train-info">
+                        <h3>Raftar Express <span class="train-no">#RX-402</span></h3>
+                        <p class="train-route">Karachi to Lahore</p>
+                    </div>
+                    <div class="train-times">
+                        <div class="time-block">
+                            <span class="time">08:00 AM</span>
+                            <span class="station">KHI</span>
+                        </div>
+                        <div class="time-duration">
+                            <i class="ph ph-train"></i>
+                            <span class="duration-text">12h 30m</span>
+                            <div class="line"></div>
+                        </div>
+                        <div class="time-block">
+                            <span class="time">08:30 PM</span>
+                            <span class="station">LHE</span>
+                        </div>
+                    </div>
+                    <div class="train-price">
+                        <span class="price-label">Starting from</span>
+                        <span class="price">Rs. 8,500</span>
+                        <a href="login.html"><button class="book-sm-btn">Book</button></a>
+                    </div>
+                </div>
+
+                <!-- Train Card 2 -->
+                <div class="train-card">
+                    <div class="train-info">
+                        <h3>Green Line <span class="train-no">#GL-005</span></h3>
+                        <p class="train-route">Karachi to Lahore</p>
+                    </div>
+                    <div class="train-times">
+                        <div class="time-block">
+                            <span class="time">10:15 AM</span>
+                            <span class="station">KHI</span>
+                        </div>
+                        <div class="time-duration">
+                            <i class="ph ph-train"></i>
+                            <span class="duration-text">13h 00m</span>
+                            <div class="line"></div>
+                        </div>
+                        <div class="time-block">
+                            <span class="time">11:15 PM</span>
+                            <span class="station">LHE</span>
+                        </div>
+                    </div>
+                    <div class="train-price">
+                        <span class="price-label">Starting from</span>
+                        <span class="price">Rs. 7,200</span>
+                        <a href="login.html"><button class="book-sm-btn">Book</button></a>
+                    </div>
+                </div>
+
+                <!-- Train Card 3 -->
+                <div class="train-card">
+                    <div class="train-info">
+                        <h3>Tezgam <span class="train-no">#TG-007</span></h3>
+                        <p class="train-route">Karachi to Lahore</p>
+                    </div>
+                    <div class="train-times">
+                        <div class="time-block">
+                            <span class="time">06:30 PM</span>
+                            <span class="station">KHI</span>
+                        </div>
+                        <div class="time-duration">
+                            <i class="ph ph-train"></i>
+                            <span class="duration-text">14h 30m</span>
+                            <div class="line"></div>
+                        </div>
+                        <div class="time-block">
+                            <span class="time">09:00 AM <small>(Next Day)</small></span>
+                            <span class="station">LHE</span>
+                        </div>
+                    </div>
+                    <div class="train-price">
+                        <span class="price-label">Starting from</span>
+                        <span class="price">Rs. 6,500</span>
+                        <a href="login.html"><button class="book-sm-btn">Book</button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <section class="footer-section">
+        <footer class="modern-footer">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <span class="brand-name">RAFTAR</span>
+                        <p class="brand-desc">Next-generation high-speed railway system. Safe, reliable, and lightning
+                            fast.</p>
+                    </div>
+
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="#" class="social-link" aria-label="Email"><i class="ph ph-envelope-simple"></i></a>
+                    </div>
+
+                    <div class="footer-nav">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="timetables.html">Timetables</a>
+                        <a href="ticket.html">Get Ticket</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="copyright">© 2026 RAFTAR. All rights reserved.</p>
+                    <a href="#" class="creator-link">Develop by Raftar Team</a>
+                </div>
+            </div>
+
+            <!-- Huge Background Text -->
+            <div class="footer-bg-text">RAFTAR</div>
+
+            <!-- Bottom Floating Logo -->
+            <div class="footer-floating-logo">
+                <div class="floating-logo-inner">
+                    <i class="ph-fill ph-train text-background"></i>
+                </div>
+            </div>
+
+            <!-- Decorative Bottom Line & Shadow -->
+            <div class="footer-bottom-line"></div>
+            <div class="footer-bottom-shadow"></div>
+        </footer>
+    </section>
+
+    <!-- GSAP Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/animation.js"></script>
+</body>
+
+</html>

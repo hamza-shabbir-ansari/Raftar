@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+    <title>Raftar | Admin Panel</title>
+    
+    <!-- Admin Authentication Access Guard -->
+    <script>
+        if (sessionStorage.getItem('raftar_admin_logged_in') !== 'true') {
+            window.location.replace('login.html');
+        }
+    </script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- GSAP Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <!-- Custom Admin Stylesheet -->
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <a href="../index.html">
+                    <img src="../assets/images/logo.png" alt="Raftar Logo">
+                </a>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-target="sec-dashboard">
+                    <a href="javascript:void(0)"><i class="ph ph-squares-four"></i> Overview</a>
+                </li>
+                <li class="menu-item" data-target="sec-stations">
+                    <a href="javascript:void(0)"><i class="ph ph-map-pin"></i> Station Master</a>
+                </li>
+                <li class="menu-item" data-target="sec-trains">
+                    <a href="javascript:void(0)"><i class="ph ph-train"></i> Train Master</a>
+                </li>
+                <li class="menu-item" data-target="sec-schedule">
+                    <a href="javascript:void(0)"><i class="ph ph-clock"></i> Train Schedule</a>
+                </li>
+                <li class="menu-item" data-target="sec-fares">
+                    <a href="javascript:void(0)"><i class="ph ph-currency-rs"></i> Fare Rules</a>
+                </li>
+                <li class="menu-item" data-target="sec-cancellation">
+                    <a href="javascript:void(0)"><i class="ph ph-ticket-slash"></i> Cancellation Fees</a>
+                </li>
+                <li class="menu-item" data-target="sec-charges">
+                    <a href="javascript:void(0)"><i class="ph ph-coins"></i> Surcharges & Fees</a>
+                </li>
+                <li class="menu-item" data-target="sec-users">
+                    <a href="javascript:void(0)"><i class="ph ph-users"></i> Manage Users</a>
+                </li>
+                <li class="menu-item" data-target="sec-reservations">
+                    <a href="javascript:void(0)"><i class="ph ph-calendar-check"></i> Reservations</a>
+                </li>
+                <li class="menu-item" data-target="sec-reports">
+                    <a href="javascript:void(0)"><i class="ph ph-file-text"></i> Cash Report</a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="admin-avatar">AD</div>
+                    <div class="admin-info">
+                        <div class="admin-name">Admin Control</div>
+                        <div class="admin-role">Super Admin</div>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="sessionStorage.removeItem('raftar_admin_logged_in'); sessionStorage.removeItem('raftar_admin_username'); sessionStorage.removeItem('raftar_admin_name'); window.location.replace('login.html');" title="Sign Out">
+                    <i class="ph ph-sign-out"></i>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Dashboard View Panel -->
+        <main class="main-panel">
+            
+            <!-- Dashboard Top Header Bar -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="menu-toggle-btn" id="menu-toggle">
+                        <i class="ph ph-list"></i>
+                    </button>
+                    <h1 class="page-title" id="dashboard-title">Dashboard Overview</h1>
+                </div>
+                <div class="header-right">
+                    <div class="header-date">
+                        <i class="ph ph-calendar"></i>
+                        <span id="current-date">May 20, 2026</span>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="content-body">
+                
+                <!-- =========================================
+                     1. DASHBOARD OVERVIEW SECTION
+                     ========================================= -->
+                <section id="sec-dashboard" class="dashboard-section active-section">
+                    <div class="overview-grid">
+                        <div class="metric-card">
+                            <div class="metric-info">
+                                <span class="metric-label">Total Booking Cash</span>
+                                <span class="metric-val" id="met-cash">Rs 0</span>
+                            </div>
+                            <div class="metric-icon"><i class="ph-fill ph-bank"></i></div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-info">
+                                <span class="metric-label">Total Refunded Cash</span>
+                                <span class="metric-val" id="met-refund">Rs 0</span>
+                            </div>
+                            <div class="metric-icon"><i class="ph-fill ph-hand-coins"></i></div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-info">
+                                <span class="metric-label">Active Bookings</span>
+                                <span class="metric-val" id="met-bookings">0</span>
+                            </div>
+                            <div class="metric-icon"><i class="ph-fill ph-ticket"></i></div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-info">
+                                <span class="metric-label">Total Registered Trains</span>
+                                <span class="metric-val" id="met-trains">0</span>
+                            </div>
+                            <div class="metric-icon"><i class="ph-fill ph-train"></i></div>
+                        </div>
+                    </div>
+                    
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Bookings Revenue vs Refunds Trend</h3>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-bookings-revenue"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Share by Train Class</h3>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-class-share"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- =========================================
+                     2. STATION MASTER SECTION
+                     ========================================= -->
+                <section id="sec-stations" class="dashboard-section">
+                    <div class="action-bar">
+                        <div class="search-input-wrapper">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" class="search-field" id="search-stations" placeholder="Search by name, code or division...">
+                        </div>
+                        <button class="btn-primary" onclick="openStationModal()">
+                            <i class="ph ph-plus"></i> Add Station
+                        </button>
+                    </div>
+                    
+                    <div class="table-card">
+                        <div class="table-responsive">
+                            <table class="custom-table" id="table-stations">
+                                <thead>
+                                    <tr>
+                                        <th>Station ID</th>
+                                        <th>Station Code</th>
+                                        <th>Station Name</th>
+                                        <th>Railway Division</th>
+                                        <th style="width: 100px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic Rows -->
+                                </tbody>
+                            </table>
+                            <div class="table-empty-state hidden" id="empty-stations">
+                                <i class="ph ph-map-pin"></i>
+                                <p>No stations found.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- =========================================
+                     3. TRAIN MASTER SECTION
+                     ========================================= -->
+                <section id="sec-trains" class="dashboard-section">
+                    <div class="action-bar">
+                        <div class="search-input-wrapper">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" class="search-field" id="search-trains" placeholder="Search by train no, name or route...">
+                        </div>
+                        <button class="btn-primary" onclick="openTrainModal()">
+                            <i class="ph ph-plus"></i> Add Train
+                        </button>
+                    </div>
+                    
+                    <div class="table-card">
+                        <div class="table-responsive">
+                            <table class="custom-table" id="table-trains">
+                                <thead>
+                                    <tr>
+                                        <th>Train No</th>
+                                        <th>Train Name</th>
+                                        <th>Route (Start - End)</th>
+                                        <th>Compartments</th>
+                                        <th>Active Classes</th>
+                                        <th>Operating Days</th>
+                                        <th style="width: 100px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic Rows -->
+                                </tbody>
+                            </table>
+                            <div class="table-empty-state hidden" id="empty-trains">
+                                <i class="ph ph-train"></i>
+                                <p>No trains found.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- =========================================
+                     4. TRAIN SCHEDULE SECTION
+                     ========================================= -->
+                <section id="sec-schedule" class="dashboard-section">
+                    <div class="action-bar">
+                        <div class="search-input-wrapper">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" class="search-field" id="search-schedules" placeholder="Search schedules by train name...">
+                        </div>
+                        <button class="btn-primary" onclick="openScheduleModal()">
+                            <i class="ph ph-plus"></i> Configure Schedule
+                        </button>
+                    </div>
+                    
+                    <div class="table-card">
+                        <div class="table-responsive">
+                            <table class="custom-table" id="table-schedules">
+                                <thead>
+                                    <tr>
+                                        <th>Train No / Name</th>
+                                        <th>Start Station</th>
+                                        <th>End Station</th>
+                                        <th>Intermediate Nodes</th>
+                                        <th>Departure Time</th>
+                                        <th>Arrival Time</th>
+                                        <th style="width: 100px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic Rows -->
+                                </tbody>
+                            </table>
+                            <div class="table-empty-state hidden" id="empty-schedules">
+                                <i class="ph ph-clock"></i>
+                                <p>No schedules configured yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- =========================================
+                     5. FARE RULES SECTION
+                     ========================================= -->
+                <section id="sec-fares" class="dashboard-section">
+                    <div class="overview-grid" style="margin-bottom: 25px;">
+                        <div class="chart-card" style="grid-column: span 3;">
+                            <div class="card-header">
+                                <h3 class="card-title">Manage Base Distance Fare Rules</h3>
+                            </div>
+                            <form id="form-fare-rules" style="margin-top: 15px;">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Base Rate per KM (Rs)</label>
+                                        <input type="number" step="0.01" class="form-control" id="base-km-rate" value="1.5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">1AC Multiplier Factor</label>
+                                        <input type="number" step="0.1" class="form-control" id="mult-1ac" value="3.5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">2AC Multiplier Factor</label>
+                                        <input type="number" step="0.1" class="form-control" id="mult-2ac" value="2.5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">3AC Multiplier Factor</label>
+                                        <input type="number" step="0.1" class="form-control" id="mult-3ac" value="1.8">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Sleeper Multiplier Factor</label>
+                                        <input type="number" step="0.1" class="form-control" id="mult-sleeper" value="1.2">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">General Multiplier Factor</label>
+                                        <input type="number" step="0.1" class="form-control" id="mult-general" value="1.0">
+                                    </div>
+                                </div>
+                                <div style="display: flex; justify-content: flex-end; margin-top: 15px;">
+                                    <button type="submit" class="btn-primary">
+                                        <i class="ph ph-floppy-disk"></i> Save Fare Structure
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Live Estimator Simulator</h3>
+                        </div>
+                        <div class="form-grid" style="margin-top: 15px;">
+                            <div class="form-group">
+                                <label class="form-label">Test Distance (KM)</label>
+                                <input type="number" class="form-control" id="est-distance" value="350">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Test Class</label>
+                                <select class="select-filter" id="est-class" style="width: 100%;">
+                                    <option value="1AC">1AC Class</option>
+                                    <option value="2AC">2AC Class</option>
+                                    <option value="3AC">3AC Class</option>
+                                    <option value="Sleeper" selected>Sleeper Class</option>
+                                    <option value="General">General Class</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="grid-column: span 2; display: flex; align-items: center; justify-content: space-between; padding: 15px; background: rgba(12, 186, 177, 0.08); border-radius: 12px; border: 1px solid var(--primary-light-border);">
+                                <span style="font-weight: 700; color: var(--text-dark);">Estimated Ticket Fare:</span>
+                                <span style="font-size: 1.5rem; font-weight: 800; color: var(--primary-hover);" id="est-calculated-fare">Rs 420.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- =========================================
+                     6. CANCELLATION FEE RULES SECTION
+                     ========================================= -->
+                <section id="sec-cancellation" class="dashboard-section">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Manage Cancellation Fee Structure</h3>
+                        </div>
+                        <form id="form-cancel-rules" style="margin-top: 15px;">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Base Flat Cancellation Charge (Rs)</label>
+                                    <input type="number" class="form-control" id="cancel-flat-fee" value="500">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Deduction Rate (More than 48 Hours before Dep.)</label>
+                                    <input type="number" class="form-control" id="cancel-rate-high" value="10" placeholder="10%">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Deduction Rate (12 - 48 Hours before Dep.)</label>
+                                    <input type="number" class="form-control" id="cancel-rate-mid" value="25" placeholder="25%">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Deduction Rate (Less than 12 Hours before Dep.)</label>
+                                    <input type="number" class="form-control" id="cancel-rate-low" value="50" placeholder="50%">
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: flex-end; margin-top: 15px;">
+                                <button type="submit" class="btn-primary">
+                                    <i class="ph ph-floppy-disk"></i> Save Cancellation Rules
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+                
+                <!-- =========================================
+                     7. SURCHARGES & EXTRA CHARGES SECTION
+                     ========================================= -->
+                <section id="sec-charges" class="dashboard-section">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Manage Reservation & Superfast Fees</h3>
+                        </div>
+                        <form id="form-charges-rules" style="margin-top: 15px;">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Standard Reservation Fee (Rs)</label>
+                                    <input type="number" class="form-control" id="charge-reservation" value="50">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Superfast Surcharge Fee (Rs)</label>
+                                    <input type="number" class="form-control" id="charge-superfast" value="100">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Government Transport Cess Tax (%)</label>
+                                    <input type="number" step="0.1" class="form-control" id="charge-tax" value="2.5">
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: flex-end; margin-top: 15px;">
+                                <button type="submit" class="btn-primary">
+                                    <i class="ph ph-floppy-disk"></i> Save Service Surcharges
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+                
+                <!-- =========================================
+                     8. MANAGE USERS SECTION
+                     ========================================= -->
+                <section id="sec-users" class="dashboard-section">
+                    <div class="action-bar">
+                        <div class="search-input-wrapper">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" class="search-field" id="search-users" placeholder="Search by name, email or phone...">
+                        </div>
+                    </div>
+                    
+                    <div class="table-card">
+                        <div class="table-responsive">
+                            <table class="custom-table" id="table-users">
+                                <thead>
+                                    <tr>
+                                        <th>UID</th>
+                                        <th>Full Name</th>
+                                        <th>Email Address</th>
+                                        <th>Phone Number</th>
+                                        <th>Registration Date</th>
+                                        <th>Status</th>
+                                        <th style="width: 150px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic Rows -->
+                                </tbody>
+                            </table>
+                            <div class="table-empty-state hidden" id="empty-users">
+                                <i class="ph ph-users-three"></i>
+                                <p>No registered users found.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- =========================================
+                     9. RESERVATIONS & BOOKINGS SECTION
+                     ========================================= -->
+                <section id="sec-reservations" class="dashboard-section">
+                    <div class="action-bar">
+                        <div class="search-input-wrapper">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" class="search-field" id="search-reservations" placeholder="Search bookings by PNR, passenger or train...">
+                        </div>
+                    </div>
+                    
+                    <div class="table-card">
+                        <div class="table-responsive">
+                            <table class="custom-table" id="table-reservations">
+                                <thead>
+                                    <tr>
+                                        <th>PNR No</th>
+                                        <th>Passenger Details</th>
+                                        <th>Train Number & Name</th>
+                                        <th>Seat Class</th>
+                                        <th>Travel Date</th>
+                                        <th>Fare Amount</th>
+                                        <th>Status</th>
+                                        <th style="width: 120px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic Rows -->
+                                </tbody>
+                            </table>
+                            <div class="table-empty-state hidden" id="empty-reservations">
+                                <i class="ph ph-calendar-x"></i>
+                                <p>No active reservations found.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- =========================================
+                     10. DAILY CASH TRANSACTION REPORT SECTION
+                     ========================================= -->
+                <section id="sec-reports" class="dashboard-section">
+                    <div class="action-bar">
+                        <div class="filter-group">
+                            <label class="form-label" style="margin-bottom: 0;">Date Filter:</label>
+                            <input type="date" class="select-filter" id="report-date-filter">
+                        </div>
+                        <button class="btn-secondary" id="btn-export-excel">
+                            <i class="ph ph-microsoft-excel-logo"></i> Export to Excel
+                        </button>
+                    </div>
+                    
+                    <div class="report-summary-strip">
+                        <div class="summary-strip-card">
+                            <span class="label">Total Booking Amount</span>
+                            <span class="val" id="rep-tot-booking">Rs 0.00</span>
+                        </div>
+                        <div class="summary-strip-card refund-strip">
+                            <span class="label">Total Refunded Amount</span>
+                            <span class="val" id="rep-tot-refund">Rs 0.00</span>
+                        </div>
+                        <div class="summary-strip-card" style="background: rgba(2, 132, 199, 0.04); border-color: rgba(2, 132, 199, 0.12);">
+                            <span class="label">Net Day Cash</span>
+                            <span class="val" id="rep-net-cash">Rs 0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="table-card">
+                        <div class="table-responsive">
+                            <table class="custom-table" id="table-cash-report">
+                                <thead>
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <th>PNR Reference</th>
+                                        <th>Timestamp</th>
+                                        <th>Transaction Type</th>
+                                        <th>Total Cash</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic Rows -->
+                                </tbody>
+                            </table>
+                            <div class="table-empty-state hidden" id="empty-cash-report">
+                                <i class="ph ph-receipt"></i>
+                                <p>No cash transactions recorded for this day.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+        
+    </div>
+
+    <!-- =========================================
+         A) STATION CRUD MODAL
+         ========================================= -->
+    <div class="modal-overlay" id="modal-station">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="station-modal-title">Add New Station</h3>
+                <button class="modal-close" onclick="closeStationModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-station">
+                    <input type="hidden" id="station-id-field">
+                    <div class="form-group">
+                        <label class="form-label">Station Code</label>
+                        <input type="text" class="form-control" id="station-code" required placeholder="e.g. KHI, LHR">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Station Name</label>
+                        <input type="text" class="form-control" id="station-name" required placeholder="e.g. Karachi Cantt">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Railway Division</label>
+                        <input type="text" class="form-control" id="station-division" required placeholder="e.g. Karachi Division">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeStationModal()">Cancel</button>
+                <button class="btn-primary" type="submit" form="form-station">Save Station</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         B) TRAIN CRUD MODAL
+         ========================================= -->
+    <div class="modal-overlay" id="modal-train">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="train-modal-title">Add New Train Details</h3>
+                <button class="modal-close" onclick="closeTrainModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-train">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Train Number</label>
+                            <input type="text" class="form-control" id="train-number" required placeholder="e.g. 101UP">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Train Name</label>
+                            <input type="text" class="form-control" id="train-name" required placeholder="e.g. Shalimar Express">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Start Station</label>
+                            <select class="select-filter" id="train-start-st" style="width: 100%;" required>
+                                <!-- Loaded dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">End Station</label>
+                            <select class="select-filter" id="train-end-st" style="width: 100%;" required>
+                                <!-- Loaded dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Compartments Qty</label>
+                            <input type="number" class="form-control" id="train-compartments" required value="12">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Classes Supported</label>
+                            <div class="checkbox-list-card">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox-control train-class-checkbox" value="1AC" checked> 1AC Class
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox-control train-class-checkbox" value="2AC" checked> 2AC Class
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox-control train-class-checkbox" value="3AC" checked> 3AC Class
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox-control train-class-checkbox" value="Sleeper" checked> Sleeper
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox-control train-class-checkbox" value="General" checked> General
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-full">
+                            <label class="form-label">Active Operating Days</label>
+                            <div class="checkbox-list-card" style="max-height: 100px;">
+                                <label class="checkbox-label"><input type="checkbox" class="checkbox-control train-day-checkbox" value="Monday" checked> Monday</label>
+                                <label class="checkbox-label"><input type="checkbox" class="checkbox-control train-day-checkbox" value="Tuesday" checked> Tuesday</label>
+                                <label class="checkbox-label"><input type="checkbox" class="checkbox-control train-day-checkbox" value="Wednesday" checked> Wednesday</label>
+                                <label class="checkbox-label"><input type="checkbox" class="checkbox-control train-day-checkbox" value="Thursday" checked> Thursday</label>
+                                <label class="checkbox-label"><input type="checkbox" class="checkbox-control train-day-checkbox" value="Friday" checked> Friday</label>
+                                <label class="checkbox-label"><input type="checkbox" class="checkbox-control train-day-checkbox" value="Saturday" checked> Saturday</label>
+                                <label class="checkbox-label"><input type="checkbox" class="checkbox-control train-day-checkbox" value="Sunday" checked> Sunday</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeTrainModal()">Cancel</button>
+                <button class="btn-primary" type="submit" form="form-train">Save Train</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         C) TRAIN SCHEDULE CRUD MODAL
+         ========================================= -->
+    <div class="modal-overlay" id="modal-schedule">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="schedule-modal-title">Configure Train Timing Schedule</h3>
+                <button class="modal-close" onclick="closeScheduleModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-schedule">
+                    <div class="form-group">
+                        <label class="form-label">Select Train</label>
+                        <select class="select-filter" id="schedule-train" style="width: 100%;" required>
+                            <!-- Dynamically populated -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Departure Station</label>
+                            <select class="select-filter" id="schedule-start" style="width: 100%;" required>
+                                <!-- Dynamically populated -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Departure Time</label>
+                            <input type="time" class="form-control" id="schedule-dep-time" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Destination Station</label>
+                            <select class="select-filter" id="schedule-end" style="width: 100%;" required>
+                                <!-- Dynamically populated -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Arrival Time</label>
+                            <input type="time" class="form-control" id="schedule-arr-time" required>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <span class="form-label">Intermediate Halt Nodes</span>
+                        <div class="schedules-flow-container" id="schedules-nodes-flow">
+                            <!-- Dynamic stations list added with add node button -->
+                        </div>
+                        <button type="button" class="btn-secondary" style="margin-top: 10px; height: 36px; padding: 0 12px; font-size: 0.8rem;" onclick="addIntermediateHaltNode()">
+                            <i class="ph ph-plus-circle"></i> Add Intermediate Halt
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeScheduleModal()">Cancel</button>
+                <button class="btn-primary" type="submit" form="form-schedule">Save Schedule</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert/Confirm Modal Dialog Overlay -->
+    <div class="modal-overlay" id="custom-alert-modal">
+        <div class="modal-content" style="width: 90%; max-width: 400px; text-align: center; padding: 35px 25px; align-items: center;">
+            <div id="custom-alert-icon" style="margin-bottom: 15px;">
+                <i class="ph ph-info" style="color: var(--primary); font-size: 3.5rem;"></i>
+            </div>
+            <h3 id="custom-alert-title" class="modal-title" style="margin-bottom: 12px; font-size: 1.25rem;">Notification</h3>
+            <p id="custom-alert-message" style="color: var(--text-dark); font-size: 0.9rem; line-height: 1.6; margin-bottom: 25px;"></p>
+            <div id="custom-alert-actions" style="display: flex; gap: 12px; justify-content: center; width: 100%;">
+                <button class="btn-primary" id="custom-alert-btn-ok" style="min-width: 120px; justify-content: center; height: 40px;">OK</button>
+                <button class="btn-secondary" id="custom-alert-btn-cancel" style="min-width: 120px; justify-content: center; height: 40px; display: none;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript Controllers -->
+    <script src="assets/js/modal.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/reports.js"></script>
+</body>
+</html>
